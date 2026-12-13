@@ -10,8 +10,17 @@ import {
   Shirt,
   Palette,
   Cog,
+  MessageCircle,
   type LucideIcon,
 } from "lucide-react";
+import {
+  LinkedinIcon,
+  InstagramIcon,
+  FacebookIcon,
+  XIcon,
+  YoutubeIcon,
+  type SocialIcon,
+} from "@/components/SocialIcons";
 
 export const COMPANY = {
   name: "Avnik Exim International",
@@ -23,6 +32,19 @@ export const COMPANY = {
   address: "Avnik Exim International, Ahmedabad, Gujarat 380001, India",
   hours: "Mon–Sat · 9:00 AM – 7:00 PM IST",
 };
+
+export const SOCIALS: { name: string; href: string; icon: SocialIcon }[] = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/avnikexim", icon: LinkedinIcon },
+  { name: "Instagram", href: "https://www.instagram.com/avnikexim", icon: InstagramIcon },
+  { name: "Facebook", href: "https://www.facebook.com/avnikexim", icon: FacebookIcon },
+  { name: "X (Twitter)", href: "https://x.com/avnikexim", icon: XIcon },
+  { name: "YouTube", href: "https://www.youtube.com/@avnikexim", icon: YoutubeIcon },
+  {
+    name: "WhatsApp",
+    href: `https://wa.me/${COMPANY.whatsapp}`,
+    icon: MessageCircle,
+  },
+];
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },

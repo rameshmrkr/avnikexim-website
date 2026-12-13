@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Suspense } from "react";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import CopyrightYear from "./CopyrightYear";
-import { COMPANY, NAV_LINKS, CATEGORIES, DESTINATIONS } from "@/lib/data";
+import { COMPANY, NAV_LINKS, CATEGORIES, DESTINATIONS, SOCIALS } from "@/lib/data";
 
 export default function Footer() {
   return (
@@ -29,6 +29,25 @@ export default function Footer() {
             <p className="mt-3 text-xs font-semibold tracking-[0.2em] uppercase text-brand-400">
               {COMPANY.tagline}
             </p>
+            <ul className="mt-5 flex flex-wrap items-center gap-2.5">
+              {SOCIALS.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <li key={s.name}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${COMPANY.short} on ${s.name}`}
+                      title={s.name}
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-700 text-ink-300 transition hover:border-brand-500 hover:bg-brand-500/15 hover:text-brand-400"
+                    >
+                      <Icon className="h-4.5 w-4.5" strokeWidth={1.8} />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           {/* Explore */}
